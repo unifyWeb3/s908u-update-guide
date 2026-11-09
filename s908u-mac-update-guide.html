@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsung Galaxy S22 Ultra (SM-S908U) — Update Guide for macOS</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm 17mm;
+    @bottom-center {
+      content: "SM-S908U · macOS Update Guide · page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #8a8a8a;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.55; color: #1c1c1e; background: #fff;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header.hero {
+    background: #0b5cab; color: #fff; border-radius: 10px;
+    padding: 26px 28px; margin-bottom: 26px;
+  }
+  header.hero .kicker {
+    text-transform: uppercase; letter-spacing: 0.14em;
+    font-size: 8pt; color: #bcd6f2; margin-bottom: 6px;
+  }
+  header.hero h1 { font-size: 20pt; margin: 0 0 8px; line-height: 1.3; }
+  header.hero p { margin: 0; font-size: 9.5pt; color: #dce9f7; }
+  h2 {
+    color: #0b5cab; font-size: 14pt;
+    border-bottom: 2.5px solid #0b5cab; padding-bottom: 5px;
+    margin-top: 34px; break-after: avoid;
+  }
+  h3 { color: #113a63; font-size: 11pt; margin-top: 20px; break-after: avoid; }
+  p, li { font-size: 10pt; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 5px; }
+  code, .mono {
+    font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 8.7pt;
+    background: #eef1f4; border: 1px solid #d8dee4;
+    border-radius: 4px; padding: 1px 5px; white-space: nowrap;
+  }
+  .warning, .note, .checklist {
+    border-radius: 8px; padding: 12px 16px; margin: 12px 0; break-inside: avoid;
+  }
+  .warning { background: #fff4e5; border: 1px solid #f0a020; border-left: 6px solid #e8820c; }
+  .note { background: #e9f2fb; border: 1px solid #9cc3e8; border-left: 6px solid #0b5cab; }
+  .checklist { background: #f3f9f0; border: 1px solid #a9d08e; border-left: 6px solid #3c8a24; }
+  .warning p, .note p, .checklist p { margin: 0 0 6px; }
+  .checklist ul { list-style: none; padding-left: 4px; }
+  .checklist li { padding-left: 26px; position: relative; }
+  .checklist li::before { content: "☐"; position: absolute; left: 2px; top: -1px; font-size: 13pt; color: #3c8a24; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid #cfd8e0; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #0b5cab; color: #fff; font-size: 9pt; }
+  tr:nth-child(even) td { background: #f5f8fb; }
+  pre {
+    background: #101820; color: #9fe8a9; padding: 12px 14px; border-radius: 8px;
+    font-size: 8.5pt; overflow-x: auto; break-inside: avoid; white-space: pre-wrap;
+  }
+  .print-btn {
+    display: inline-block; margin: 0 0 22px; padding: 10px 20px;
+    background: #0b5cab; color: #fff; border: none; border-radius: 6px;
+    font-size: 11pt; cursor: pointer;
+  }
+  .toc { background: #f5f8fb; border-radius: 8px; padding: 14px 20px; margin-bottom: 10px; }
+  .toc ol { margin: 6px 0 0; }
+  .toc a { color: #0b5cab; text-decoration: none; }
+  .flow { background:#fffdf2; border:1px solid #e8d878; border-left:6px solid #c9a437; border-radius:8px; padding:12px 16px; break-inside:avoid; }
+  @media print {
+    body { padding: 0; font-size: 10pt; }
+    header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-btn, .toc { display: none; }
+    a { color: inherit; text-decoration: none; }
+    .warning, .note, .checklist, table { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+<header class="hero">
+  <div class="kicker">macOS · MacBook · Smart Switch · Odin via Windows PC</div>
+  <h1>Samsung Galaxy S22 Ultra (SM-S908U)<br>Update Guide for macOS</h1>
+  <p>How to get a US-model SM-S908U off One UI 5.1 and onto One UI 8 (Android 16) without a Windows PC.</p>
+</header>
+
+<nav class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#who">Who this guide is for</a></li>
+    <li><a href="#reality">The Mac reality (read this first)</a></li>
+    <li><a href="#option1">Option 1 — Smart Switch for Mac (try first)</a></li>
+    <li><a href="#option2">Option 2 — Borrow a Windows PC</a></li>
+    <li><a href="#option3">Option 3 — Service center / repair shop</a></li>
+    <li><a href="#option4">Option 4 — Heimdall (not recommended)</a></li>
+    <li><a href="#option5">Option 5 — Windows VM on Mac</a></li>
+    <li><a href="#verify">After the update — verification</a></li>
+    <li><a href="#facts">Facts &amp; warnings</a></li>
+    <li><a href="#faq">Common questions</a></li>
+    <li><a href="#appendixA">Appendix A — Full Odin steps (borrowed Windows PC)</a></li>
+    <li><a href="#appendixB">Appendix B — Heimdall quick reference</a></li>
+    <li><a href="#appendixC">Appendix C — Windows VM (UTM) in brief</a></li>
+    <li><a href="#checklist">Final checklist</a></li>
+  </ol>
+</nav>
+
+<h2 id="who">Who this guide is for</h2>
+<ul>
+  <li><strong>SM-S908U</strong> only — Galaxy S22 Ultra, US model. Not SM-S908U1, not SM-S908B, not SM-S908E.</li>
+  <li>Stuck on One UI 5.1 / Android 13, security patch around July 2023.</li>
+  <li>Settings → Software update says “up to date” even though newer updates exist.</li>
+  <li>Settings → About phone → Status → Phone status says <strong>Official</strong>.</li>
+  <li>You only have a MacBook and no Windows PC (or no access to one right now).</li>
+</ul>
+<div class="warning"><p><strong>STOP:</strong> If your model number is not <strong>SM-S908U</strong>, or your phone status says <strong>Custom / modified / rooted</strong>, stop. This guide is not for you.</p></div>
+
+<h2 id="reality">The Mac reality (read this first)</h2>
+<p>There is <strong>no Odin for Mac</strong>. Odin is Windows-only, and macOS has no official Samsung manual-flash tool. Your options on a Mac are:</p>
+<ol>
+  <li><strong>Option 1 — Smart Switch for Mac</strong> (official, free, safe). Try this first. It can check for and install software updates over USB — exactly like OTA but through the Mac. Honest caveat: it uses Samsung’s update server, so for a US carrier model stuck on 5.1 it may <em>also</em> say “up to date”. If that happens, see Options 2–5.</li>
+  <li><strong>Option 2 — Borrow any Windows PC</strong> for ~30–60 minutes (recommended). Flash with Odin. Full steps in Appendix A.</li>
+  <li><strong>Option 3 — Samsung service center or a good repair shop</strong> (recommended if you cannot find a Windows PC). They flash the latest official firmware in about 15 minutes.</li>
+  <li><strong>Option 4 — Heimdall</strong> (open source, Mac-native) — advanced, unreliable for this phone. Not recommended. See Appendix B.</li>
+  <li><strong>Option 5 — Windows in a VM</strong> (Parallels / UTM) — possible but complex, not for first-timers.</li>
+</ol>
+<div class="flow">
+  <p><strong>Quick decision flow:</strong></p>
+  <ol>
+    <li>Install Smart Switch for Mac → it offers “Software update”? <strong>Yes</strong> → click Update, done.</li>
+    <li>It says no update available? → Option 2 or 3. That is the reliable fix.</li>
+    <li>No Windows PC anywhere and no service center near you? → Appendix B/C, at your own risk.</li>
+  </ol>
+</div>
+
+<h2 id="option1">Option 1 — Smart Switch for Mac (try this first)</h2>
+<h3>What you need</h3>
+<ul>
+  <li>Mac (any recent macOS, Apple Silicon or Intel)</li>
+  <li>USB-C data cable (original cable preferred)</li>
+  <li>Phone unlocked, internet connection on both Mac and phone</li>
+  <li>~30–60 minutes</li>
+</ul>
+<h3>Steps</h3>
+<ol>
+  <li>Download Smart Switch for Mac from <span class="mono">samsung.com/global/download/smartswitchmac/</span> (Mac OS Download). Install the .dmg.</li>
+  <li>Launch Smart Switch. If macOS asks for permission / it is blocked by privacy settings, allow it (System Settings → Privacy &amp; Security).</li>
+  <li>Connect your phone to the Mac with the USB-C cable.
+    <ul>
+      <li>If the phone asks to “Trust this computer”, tap <strong>Trust</strong> and enter your PIN.</li>
+      <li>If the Mac asks to allow the accessory / USB connection, allow it.</li>
+    </ul>
+  </li>
+  <li>Wait until Smart Switch detects the phone and shows the device screen.</li>
+  <li>Look for <strong>Software update</strong> / <strong>Update</strong> on the main screen.
+    <ul>
+      <li>If a new software version is offered, click <strong>Update</strong>.</li>
+      <li>Read the changelog, confirm, and keep the phone connected the entire time. Do NOT disconnect the cable and do NOT let the Mac sleep.</li>
+      <li>The phone may reboot into Download Mode and install automatically. First boot can take 10–20 minutes.</li>
+    </ul>
+  </li>
+  <li>When it finishes, verify: <strong>Settings → About phone → Software information</strong> — Android 16, One UI 8, build <span class="mono">S908USQSAGZH3</span> (or newer); security patch August 2026 or newer.</li>
+</ol>
+<h3>Troubleshooting Smart Switch for Mac</h3>
+<ul>
+  <li><strong>Device not detected:</strong> different cable/port, original cable, unlock the phone, unplug/replug, restart Smart Switch, update Smart Switch to the latest version, allow Samsung drivers in Privacy &amp; Security, restart the Mac.</li>
+  <li><strong>“Your device is up to date” / no update offered:</strong> this is expected for this issue — the US carrier model does not match Samsung’s OTA/Smart Switch update channel. Smart Switch cannot force it. Go to Option 2 or 3.</li>
+  <li><strong>Update interrupted:</strong> keep the phone connected; it may sit in Download Mode — leave it alone and wait. If it is stuck for 30+ minutes, force reboot (Power + Volume Down 10s) and try again.</li>
+  <li><strong>Smart Switch asks to install/update the Samsung Mobile Driver:</strong> allow it.</li>
+</ul>
+<div class="note"><p>Smart Switch updates in place and does not wipe your data.</p></div>
+
+<h2 id="option2">Option 2 — Borrow a Windows PC (~30–60 minutes)</h2>
+<p>Recommended fix if Smart Switch offers no update. A friend’s or family member’s Windows laptop works; it is a one-time process. Full steps are in <strong>Appendix A</strong> at the end of this guide. In short:</p>
+<ol>
+  <li>On the Windows PC: install Samsung USB Driver, download Odin 3.14.4 and the latest <strong>SM-S908U / CSC OYN</strong> firmware (<span class="mono">S908USQSAGZH3</span> or newer) from SamFW / SamMobile / Frija.</li>
+  <li>Extract, boot the phone into Download Mode, load BL / AP / CP / HOME_CSC, click Start.</li>
+  <li>After it flashes, verify Android 16 / One UI 8.</li>
+</ol>
+
+<h2 id="option3">Option 3 — Samsung service center or reputable repair shop</h2>
+<ul>
+  <li>Take the phone to a Samsung Authorized Service Center (<span class="mono">samsung.com/us/support/service</span>) or a reputable phone repair shop.</li>
+  <li>Ask them to <strong>“flash the latest official SM-S908U firmware (Android 16 / One UI 8) with Odin”</strong>.</li>
+  <li>This is a ~15-minute job using official firmware. Many centers do it for free or a small fee as a software service.</li>
+  <li>Back up the phone before you go (Smart Switch on your Mac can do a full backup — that part works fine for your phone).</li>
+  <li>Bring your Samsung / Google account passwords — if they do a clean wipe, the phone will ask for the previously used accounts (FRP).</li>
+  <li>This is the safest and fastest route if you have no Windows PC and do not want to DIY on the Mac.</li>
+</ul>
+
+<h2 id="option4">Option 4 — Heimdall (Mac-native, NOT recommended)</h2>
+<p>Heimdall is an open-source tool that can talk to Samsung Download Mode from macOS/Linux. It exists; it is not magic; it is fiddly. For a 3-year firmware jump on a first-time user’s only phone, do not start here.</p>
+<ul>
+  <li>Requires Homebrew: <span class="mono">brew install heimdall</span> (and <span class="mono">libusb</span>).</li>
+  <li>Samsung firmware <span class="mono">.tar.md5</span> files cannot be flashed directly. You must extract them and flash partition images one by one with the correct partition names.</li>
+  <li>Entering Download Mode is the same as on Windows (Power off → hold Volume Up + Volume Down → plug USB → warning screen → Volume Up).</li>
+  <li>macOS may block unsigned Samsung USB drivers; Galaxy S22-era devices often fail with “device not detected” or PIT-related errors in Heimdall.</li>
+  <li>If it fails mid-flash or reflashes the wrong partition, the phone can be left stuck in Download Mode. Recovery then requires a Windows PC with Odin or a service center.</li>
+  <li>Official S908U firmware images are signed; Heimdall does not defeat the signature check — it just flashes official images. It does not unlock anything.</li>
+  <li><strong>Bottom line:</strong> Heimdall is a last resort for people comfortable with command-line flashing. If you are not that person, use Options 2, 3 or 5.</li>
+</ul>
+
+<h2 id="option5">Option 5 — Windows in a VM on your Mac</h2>
+<ul>
+  <li><strong>Parallels Desktop</strong> (paid, easiest) or <strong>UTM</strong> (free) can run Windows 11 ARM on Apple Silicon (Windows 10/11 on Intel Macs). Odin (32-bit) generally runs under x86/x64 emulation.</li>
+  <li>USB passthrough: Parallels usually passes the phone in Download Mode through to the Windows VM. UTM works for some devices but is hit-or-miss.</li>
+  <li>You need the Windows 11 ARM installer (~5 GB), a VM with enough RAM (8 GB+ allocated) and disk (~64 GB), and 30–60 minutes of setup.</li>
+  <li>Risk: the VM may not see the phone at all, or drivers may misbehave. If that happens, you are no better off than Option 1.</li>
+  <li>Only choose this if you are comfortable running virtual machines and want the DIY route on your Mac. Otherwise use Options 2 or 3.</li>
+</ul>
+
+<h2 id="verify">After the update — verification</h2>
+<ol>
+  <li><strong>Settings → About phone → Software information</strong>: Android <strong>16</strong>, One UI <strong>8</strong>, build <span class="mono">S908USQSAGZH3</span> or newer.</li>
+  <li><strong>Settings → About phone → Status → Security patch level</strong>: August 2026 or newer.</li>
+  <li><strong>Settings → Software update → Download and install</strong>: should now be up to date.</li>
+  <li>Note whether OTA works afterwards:
+    <ul>
+      <li>If OTA works, you are on track for future updates.</li>
+      <li>If OTA still says “up to date”, repeat Option 1 (Smart Switch) or the Windows flash for each new release.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="facts">Facts &amp; warnings</h2>
+<ul>
+  <li>SM-S908U only. Never SM-S908U1 / SM-S908B / SM-S908E.</li>
+  <li>Official firmware only. No modified/patched firmware — it can brick the phone (“Only official released binaries are allowed”).</li>
+  <li>Flashing does <strong>not</strong> SIM-unlock a carrier-locked phone. It only updates software.</li>
+  <li>Official firmware does not trip Knox / void warranty.</li>
+  <li>Bootloader goes binary 3 → binary A (10). No downgrade path.</li>
+  <li>Flashing can wipe data. Use <strong>HOME_CSC</strong> to keep data (Appendix A). <strong>CSC</strong> wipes.</li>
+  <li>FRP: after a wipe (CSC) you must sign in with the previous Google/Samsung account. eSIM may be removed by a wipe — have carrier details ready. Samsung Pay / Wallet cards may need re-adding.</li>
+  <li>One UI 8 / Android 16 is newer than One UI 7.1 — that is the correct target.</li>
+</ul>
+
+<h2 id="faq">Common questions</h2>
+<h3>Q: Why didn’t the phone update by itself, or via Smart Switch?</h3>
+<p>A: US carrier models use the US update channel. Imported phones, phones used outside the US, or phones on a different carrier match no channel — Samsung’s servers simply have nothing to deliver, for OTA or Smart Switch. The manual flash bypasses that channel entirely.</p>
+<h3>Q: Can Smart Switch for Mac damage my phone?</h3>
+<p>A: No. Smart Switch installs only official firmware through Samsung’s update flow and does not wipe your data.</p>
+<h3>Q: Will the service center wipe my phone?</h3>
+<p>A: A firmware flash normally uses HOME_CSC and keeps data, but they may wipe if they insist on a clean install. Back up first regardless.</p>
+<h3>Q: Something in this guide doesn’t match my phone.</h3>
+<p>A: Stop. Your phone may be a different model/region, or rooted/modified. Send a photo of Settings → About phone before doing anything.</p>
+
+<h2 id="appendixA">Appendix A — Full Odin flash steps (Windows PC — borrow one)</h2>
+<div class="note"><p>Use a Windows PC for these steps. They are the same as the Windows guide you received with this one.</p></div>
+<h3>0. Prep</h3>
+<ul>
+  <li>Windows PC, original/good USB-C data cable, rear USB port (USB 2.0 preferred), phone 50%+ battery, backup done.</li>
+  <li>Confirm model: Settings → About phone → Model number = <strong>SM-S908U</strong>. Stop if not.</li>
+  <li>Confirm phone status = <strong>Official</strong> (Settings → About phone → Status). Stop if Custom/modified.</li>
+</ul>
+<h3>1. Download firmware</h3>
+<ul>
+  <li>Go to <span class="mono">samfw.com/firmware/SM-S908U</span> → choose <strong>USC</strong> (or ATT / VZW / TMB — same firmware, same OYN CSC).</li>
+  <li>Pick the latest Android 16 / One UI 8 build: PDA <span class="mono">S908USQSAGZH3</span> or newer; CSC build <span class="mono">S908UOYNAGZH3</span>; size ≈ 9.5 GB.</li>
+  <li>Direct link: <span class="mono">samfw.com/firmware/SM-S908U/USC/S908USQSAGZH3</span></li>
+  <li>Alternatives: <span class="mono">sammobile.com/samsung/galaxy-s22-ultra/firmware</span> or Frija (model SM-S908U, CSC OYN).</li>
+  <li>Note: “OYN” is not a separate download region — it is the multi-CSC inside all US packages. That is why you won’t find it listed alone.</li>
+  <li>Verify ZIP: filename contains sm-s908u and the build; CSC build s908uoynagzh3; ~9.5 GB. If it is different, delete it and re-download. Do not flash a corrupted or wrong file.</li>
+</ul>
+<h3>2. Driver + Odin</h3>
+<ul>
+  <li>Install <strong>Samsung USB Driver for Mobile Phones</strong> (Smart Switch already installs it). Restart PC if asked.</li>
+  <li>Download <strong>Odin 3.14.4</strong>, extract to a folder, right-click <span class="mono">Odin3 v3.14.4.exe</span> → <strong>Run as administrator</strong>.</li>
+  <li>Keep defaults. <strong>Auto Reboot</strong> and <strong>F. Reset Time</strong> ticked. Do <strong>NOT</strong> tick <strong>Re-Partition</strong> or <strong>Nand Erase</strong>. Do not touch anything else.</li>
+</ul>
+<h3>3. Extract firmware</h3>
+<ul>
+  <li>Extract the ZIP (7-Zip if Windows fails). You will get five <span class="mono">.tar.md5</span> files:</li>
+</ul>
+<table>
+  <thead><tr><th>File</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">BL_...tar.md5</td><td>Bootloader</td></tr>
+    <tr><td class="mono">AP_...tar.md5</td><td>System (big one)</td></tr>
+    <tr><td class="mono">CP_...tar.md5</td><td>Modem</td></tr>
+    <tr><td class="mono">CSC_...tar.md5</td><td>Wipes phone</td></tr>
+    <tr><td class="mono">HOME_CSC_...tar.md5</td><td>Keeps data</td></tr>
+  </tbody>
+</table>
+<ul><li>Do not rename, do not extract the .tar.md5 files further.</li></ul>
+<h3>4. Download Mode</h3>
+<ul>
+  <li>Power the phone off → hold <strong>Volume Up + Volume Down</strong> → plug USB in → warning screen → press <strong>Volume Up</strong> → blue/green “downloading...” screen.</li>
+  <li>You do not need Developer Options / USB debugging / OEM unlock.</li>
+</ul>
+<h3>5. Connect Odin</h3>
+<ul>
+  <li>Odin shows a blue box under <strong>ID:COM</strong> with a COM number. If empty: another rear USB port, original cable, reinstall driver, close Smart Switch on the PC, rerun Odin as admin. Do not continue until you see the COM port.</li>
+</ul>
+<h3>6. Load files</h3>
+<ul>
+  <li>BL → BL file · AP → AP file (may freeze 30–60 s; wait) · CP → CP file · CSC → <strong>HOME_CSC</strong> (keep data) <strong>or</strong> CSC (wipe) — never both.</li>
+  <li>Wait until all four show as loaded.</li>
+</ul>
+<h3>7. Flash</h3>
+<ul>
+  <li>Verify: model SM-S908U, CSC s908uoynagzh3, BL/AP/CP/CSC loaded, Re-Partition <strong>unticked</strong>.</li>
+  <li>Click <strong>Start</strong>. Do not unplug, do not touch, do not close Odin.</li>
+  <li>~10–15 minutes. Odin shows <strong>PASS!</strong> in green; phone reboots by itself.</li>
+  <li>If <strong>FAIL</strong>: stop. Unplug, re-enter Download Mode, retry with another cable/port; if it fails at the same point, re-download the firmware (corrupted ZIP).</li>
+</ul>
+<h3>8. First boot + verify</h3>
+<ul>
+  <li>Samsung logo for up to 10–20 minutes is normal. Do not force restart before 30 minutes.</li>
+  <li>Verify: Settings → About phone → Software information — Android 16, One UI 8, build <span class="mono">S908USQSAGZH3</span>+; security patch August 2026+.</li>
+</ul>
+<h3>Troubleshooting (Windows)</h3>
+<ul>
+  <li>Odin doesn’t see phone → cable/port/driver; rear USB 2.0, original cable, reinstall driver, admin.</li>
+  <li>“Only official released binaries are allowed” → wrong model/CSC firmware or non-official phone; re-check.</li>
+  <li>Stuck on logo 30+ min → Power + Volume Down 10 s force reboot; if still stuck, factory reset from recovery, or reflash with <span class="mono">CSC_...tar.md5</span> (wipes).</li>
+  <li>Apps crash / battery drain after flash → factory reset; if still bad, reflash with CSC (clean install) and sign back in.</li>
+</ul>
+
+<h2 id="appendixB">Appendix B — Heimdall quick reference (advanced)</h2>
+<pre>brew install heimdall
+# (optionally) brew install libusb
+# Unpack firmware: tar -xf samsung-firmware.tar.md5   (or use 7-Zip)
+heimdall detect
+heimdall flash --BOOT boot.img --SYSTEM system.img ... --REBOOT</pre>
+<ul>
+  <li>Correct partition names depend on the extracted images; use <span class="mono">heimdall print-pit</span> to map them.</li>
+  <li>Expect detection failures, signature issues, or a phone left in Download Mode.</li>
+  <li>Recovery then requires Odin on Windows or a service center.</li>
+  <li>Only official images can be flashed; nothing here bypasses signatures or FRP.</li>
+</ul>
+
+<h2 id="appendixC">Appendix C — Windows VM on Mac (UTM, free) in brief</h2>
+<ol>
+  <li>Install UTM, create a Windows 11 ARM VM (virtualize, 8 GB RAM, 64 GB disk, ISO from Microsoft).</li>
+  <li>In the VM, install Samsung USB Driver for Mobile Phones, then Odin 3.14.4.</li>
+  <li>Attach the USB-C phone to the VM (Devices → USB → select the Samsung download-mode device).</li>
+  <li>Odin should show the COM port; flash exactly as in Appendix A.</li>
+</ol>
+<p>Parallels Desktop (paid) does the same with less fiddling and better USB pass-through.</p>
+
+<h2 id="checklist">Final checklist</h2>
+<div class="checklist">
+  <ul>
+    <li>Model number is <strong>SM-S908U</strong></li>
+    <li>Phone status is <strong>Official</strong></li>
+    <li>Backup done (Smart Switch on Mac works for backup)</li>
+    <li>Battery 50%+</li>
+    <li>USB-C <strong>data</strong> cable</li>
+    <li>Smart Switch for Mac tried first</li>
+    <li>If no update offered: Windows PC or service center lined up</li>
+    <li>On Windows flash: Re-Partition unticked, HOME_CSC chosen, not unplugged until <strong>PASS!</strong></li>
+  </ul>
+</div>
+
+<p style="margin-top:30px; font-size:8.5pt; color:#8a8a8a; border-top:1px solid #ddd; padding-top:12px;">macOS update guide for the Samsung Galaxy S22 Ultra (SM-S908U) · Official firmware only · Works alongside the Windows/Odin guide.</p>
+
+</div>
+</body>
+</html>
