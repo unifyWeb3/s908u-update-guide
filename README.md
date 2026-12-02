@@ -33,3 +33,4 @@ US "U" carrier models receive OTA updates through the US carrier / Samsung US ch
 Back up first (Smart Switch). Confirm the phone is **SM-S908U** and **Settings → About phone → Status → Phone status = Official** before flashing anything. Follow the guides at your own risk; official Samsung firmware used throughout.
 
 Firmware source: [SamFW — SM-S908U](https://samfw.com/firmware/SM-S908U) · [SamMobile](https://www.sammobile.com/samsung/galaxy-s22-ultra/firmware) · Frija (model `SM-S908U`, CSC `OYN`).
+Build history per CSC with bootloader bit and patch level (reference, no downloads): [FirmwareIndex — SM-S908U](https://firmwareindex.com/samsung/sm-s908u/).
